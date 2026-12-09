@@ -5,6 +5,7 @@ import 'package:sholatku/data/app_state.dart';
 import 'package:sholatku/data/models.dart';
 import 'package:sholatku/main.dart';
 import 'package:sholatku/ui/app_shell.dart';
+import 'package:sholatku/ui/settings_page.dart';
 
 Finder navItem(String label) => find.descendant(
       of: find.byType(NavigationBar),
@@ -14,8 +15,7 @@ Finder navItem(String label) => find.descendant(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Semua tab dan pengaturan bisa dibuka tanpa error',
-      (tester) async {
+  testWidgets('Semua tab bisa dibuka tanpa error layout', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final state = AppState(
       initialData: AppData(name: 'Aisyah', cityId: 'jakarta'),
@@ -39,14 +39,42 @@ void main() {
           reason: 'Tab $label menimbulkan error layout');
     }
 
-    await tester.tap(navItem('Beranda'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byIcon(Icons.settings_rounded));
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
 
-    expect(tester.takeException(), isNull);
+  testWidgets('Pengaturan tampil dan menyimpan perubahan', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final state = AppState(
+      initialData: AppData(name: 'Aisyah', cityId: 'jakarta'),
+    );
+    await state.load();
+
+    await tester.pumpWidget(
+      AppScope(state: state, child: const MaterialApp(home: SettingsPage())),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+
     expect(find.text('Pengaturan'), findsOneWidget);
     expect(find.text('Perhitungan waktu'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Naikkan koreksi hijriah satu hari lalu simpan.
+    final plus = find.byIcon(Icons.add_circle_outline_rounded);
+    await tester.ensureVisible(plus);
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.tap(plus);
+    await tester.pump();
+
+    final save = find.text('Simpan Pengaturan');
+    await tester.ensureVisible(save);
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.tap(save);
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(state.data.hijriOffset, 1);
+    expect(find.text('Tersimpan ✓'), findsOneWidget);
+    expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump();
