@@ -238,7 +238,7 @@ class _TimeRow extends StatelessWidget {
   final bool dim;
 
   const _TimeRow({
-    required this.emoji,
+    required this.labelKey,
     required this.label,
     required this.time,
     this.highlight = false,
@@ -320,7 +320,7 @@ class _TodayChecklist extends StatelessWidget {
               for (final key in kPrayerKeys)
                 _Chip(
                   label: kPrayerShort[key] ?? key,
-                  emoji: kPrayerEmoji[key] ?? '🕌',
+                  icon: kPrayerIcons[key] ?? Icons.mosque_rounded,
                   done: state.isPrayerDone(key, today),
                   onTap: () => state.togglePrayer(key, today),
                 ),
@@ -334,13 +334,13 @@ class _TodayChecklist extends StatelessWidget {
 
 class _Chip extends StatelessWidget {
   final String label;
-  final String emoji;
+  final IconData icon;
   final bool done;
   final VoidCallback onTap;
 
   const _Chip({
     required this.label,
-    required this.emoji,
+    required this.icon,
     required this.done,
     required this.onTap,
   });
@@ -362,7 +362,11 @@ class _Chip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 14)),
+            Icon(
+              icon,
+              size: 15,
+              color: done ? Colors.white : AppColors.tealDark,
+            ),
             const SizedBox(width: 6),
             Text(
               label,

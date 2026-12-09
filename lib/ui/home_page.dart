@@ -449,7 +449,6 @@ class _PrayerTileState extends State<_PrayerTile> {
             Positioned(
               top: 0,
               child: StarBurst(
-                emoji: '⭐',
                 onDone: () {
                   if (mounted) setState(() => _burst = false);
                 },
@@ -469,6 +468,7 @@ IconData _fastingIcon(FastingKind kind) {
       return Icons.brightness_6_rounded;
     case FastingKind.monday:
     case FastingKind.thursday:
+    case FastingKind.sunnah:
       return Icons.wb_sunny_outlined;
     case FastingKind.none:
       return Icons.eco_outlined;

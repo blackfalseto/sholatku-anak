@@ -35,7 +35,7 @@ class ProgressPage extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatTile(
-                  emoji: '🕌',
+                  icon: Icons.mosque_rounded,
                   value: '${state.totalPrayers}',
                   label: 'sholat dicatat',
                   color: AppColors.mint,
@@ -44,7 +44,7 @@ class ProgressPage extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: _StatTile(
-                  emoji: '🔥',
+                  icon: Icons.local_fire_department_rounded,
                   value: '${state.completeStreak}',
                   label: 'hari lengkap',
                   color: AppColors.amberSoft,
@@ -57,7 +57,7 @@ class ProgressPage extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatTile(
-                  emoji: '🌙',
+                  icon: Icons.nights_stay_rounded,
                   value: '${state.totalFastingDays}',
                   label: 'hari puasa',
                   color: AppColors.skySoft,
@@ -66,7 +66,7 @@ class ProgressPage extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: _StatTile(
-                  emoji: '🏅',
+                  icon: Icons.military_tech_rounded,
                   value: '$unlocked/${badges.length}',
                   label: 'lencana',
                   color: AppColors.roseSoft,
@@ -262,13 +262,13 @@ class _WeeklyChart extends StatelessWidget {
 }
 
 class _StatTile extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String value;
   final String label;
   final Color color;
 
   const _StatTile({
-    required this.emoji,
+    required this.icon,
     required this.value,
     required this.label,
     required this.color,
@@ -281,7 +281,7 @@ class _StatTile extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
+          Icon(icon, size: 24, color: AppColors.tealDark),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

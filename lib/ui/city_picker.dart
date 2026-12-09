@@ -93,13 +93,9 @@ class _CitySheetState extends State<_CitySheet> {
                         child: ListTile(
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14)),
-                          leading: Text(
-                            city.timezoneHours == 7
-                                ? '🌴'
-                                : city.timezoneHours == 8
-                                    ? '🏝️'
-                                    : '🌊',
-                            style: const TextStyle(fontSize: 22),
+                          leading: const Icon(
+                            Icons.location_city_rounded,
+                            color: AppColors.teal,
                           ),
                           title: Text(city.name,
                               style: const TextStyle(

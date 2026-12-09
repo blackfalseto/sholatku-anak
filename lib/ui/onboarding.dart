@@ -170,9 +170,14 @@ class _WelcomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 26),
-        const _Feature(emoji: '⏰', text: 'Jadwal sholat sesuai kotamu'),
-        const _Feature(emoji: '✅', text: 'Centang sholat, kumpulkan bintang'),
-        const _Feature(emoji: '🌙', text: 'Catat puasa Ramadan & sunnah'),
+        const _Feature(
+            icon: Icons.schedule_rounded, text: 'Jadwal sholat sesuai kotamu'),
+        const _Feature(
+            icon: Icons.check_circle_rounded,
+            text: 'Centang sholat, kumpulkan bintang'),
+        const _Feature(
+            icon: Icons.nights_stay_rounded,
+            text: 'Catat puasa Ramadan & sunnah'),
         const SizedBox(height: 30),
         SizedBox(
           width: double.infinity,
@@ -187,10 +192,10 @@ class _WelcomePage extends StatelessWidget {
 }
 
 class _Feature extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String text;
 
-  const _Feature({required this.emoji, required this.text});
+  const _Feature({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +203,7 @@ class _Feature extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 12),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
+          Icon(icon, size: 24, color: AppColors.teal),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

@@ -171,7 +171,7 @@ class _FastingPageState extends State<FastingPage> {
           const SizedBox(height: 18),
           const SectionHeader(title: 'Kenali puasa kita'),
           const _InfoCard(
-            emoji: '🌙',
+            icon: Icons.nights_stay_rounded,
             title: 'Puasa Ramadan',
             body:
                 'Wajib bagi yang sudah baligh dan mampu. Dari terbit fajar '
@@ -232,6 +232,7 @@ IconData _fastingIcon(FastingKind kind) {
       return Icons.brightness_6_rounded;
     case FastingKind.monday:
     case FastingKind.thursday:
+    case FastingKind.sunnah:
       return Icons.wb_sunny_outlined;
     case FastingKind.none:
       return Icons.eco_outlined;
@@ -249,7 +250,7 @@ class _StatsRow extends StatelessWidget {
       children: [
         Expanded(
           child: _StatBox(
-            emoji: '🌙',
+            icon: Icons.nights_stay_rounded,
             value: '${state.totalFastingDays}',
             label: 'hari puasa',
           ),
@@ -257,7 +258,7 @@ class _StatsRow extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: _StatBox(
-            emoji: '🔥',
+            icon: Icons.local_fire_department_rounded,
             value: '${state.fastingStreak}',
             label: 'streak puasa',
           ),
@@ -265,7 +266,7 @@ class _StatsRow extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: _StatBox(
-            emoji: '⭐',
+            icon: Icons.star_rounded,
             value: '${state.totalStars}',
             label: 'bintang',
           ),
@@ -276,12 +277,12 @@ class _StatsRow extends StatelessWidget {
 }
 
 class _StatBox extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String value;
   final String label;
 
   const _StatBox({
-    required this.emoji,
+    required this.icon,
     required this.value,
     required this.label,
   });
@@ -292,7 +293,7 @@ class _StatBox extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 20)),
+          Icon(icon, size: 22, color: AppColors.tealDark),
           const SizedBox(height: 4),
           Text(
             value,
@@ -376,7 +377,7 @@ class _InfoCard extends StatelessWidget {
   final Color color;
 
   const _InfoCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.body,
     required this.color,
