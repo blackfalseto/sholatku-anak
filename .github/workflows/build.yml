@@ -69,13 +69,17 @@ jobs:
             echo "::warning::Flutter keluar dengan kode $status (butuh Development Team), tetapi Runner.app sudah terbentuk."
           fi
           test -f build/ios/iphoneos/Runner.app/Frameworks/App.framework/App
-      - name: Arsipkan Runner.app
+      - name: Buat IPA (Payload/Runner.app)
         run: |
           cd build/ios/iphoneos
-          zip -qry SholatkuAnak-unsigned.app.zip Runner.app
-          ls -lh SholatkuAnak-unsigned.app.zip
+          rm -rf Payload SholatkuAnak-unsigned.ipa
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -qry SholatkuAnak-unsigned.ipa Payload
+          unzip -l SholatkuAnak-unsigned.ipa | head -5
+          ls -lh SholatkuAnak-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: sholatku-ios-unsigned
-          path: build/ios/iphoneos/SholatkuAnak-unsigned.app.zip
+          name: sholatku-ios-ipa
+          path: build/ios/iphoneos/SholatkuAnak-unsigned.ipa
           if-no-files-found: error

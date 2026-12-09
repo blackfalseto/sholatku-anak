@@ -10,11 +10,12 @@ tanpa akun, semua data tersimpan di perangkat.
 
 Rilis terkompilasi ada di [halaman Releases](https://github.com/blackfalseto/sholatku-anak/releases)
 dan juga dibangun otomatis di tab **Actions** (artefak `sholatku-apk` dan
-`sholatku-ios-unsigned`).
+`sholatku-ios-ipa`).
 
 - **Android**: pasang APK langsung.
-- **iOS**: `Runner.app` tanpa tanda tangan; tandatangani dulu
-  (AltStore/SideStore/Xcode) sebelum dipasang.
+- **iOS**: IPA tanpa tanda tangan. Untuk iPhone tanpa jailbreak, tandatangani
+  dulu dengan sertifikatmu (AltStore/SideStore/Xcode). Di perangkat dengan
+  TrollStore/TrollStore Lite, IPA bisa langsung dipasang.
 
 ## Fitur
 
@@ -57,8 +58,8 @@ flutter build apk --release
 flutter build ios --release --no-codesign
 ```
 
-GitHub Actions (`build.yml`) otomatis membuat APK release dan Runner.app
-iOS tanpa tanda tangan di tab **Actions**.
+GitHub Actions (`build.yml`) otomatis membuat APK release dan IPA iOS tanpa
+tanda tangan (`Payload/Runner.app`) di tab **Actions**.
 
 ## Catatan teknis
 
