@@ -36,13 +36,15 @@ class _SholatkuAppState extends State<SholatkuApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Sholatku Anak',
-      debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(),
-      home: AppScope(
-        state: _state,
-        child: FutureBuilder<void>(
+    // AppScope harus berada DI ATAS Navigator supaya halaman yang dibuka
+    // lewat Navigator.push (mis. Pengaturan) tetap bisa membacanya.
+    return AppScope(
+      state: _state,
+      child: MaterialApp(
+        title: 'Sholatku Anak',
+        debugShowCheckedModeBanner: false,
+        theme: buildAppTheme(),
+        home: FutureBuilder<void>(
           future: _bootstrap,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {

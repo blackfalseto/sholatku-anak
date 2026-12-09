@@ -17,7 +17,7 @@ void main() {
     await state.load();
 
     await tester.pumpWidget(
-      MaterialApp(home: AppScope(state: state, child: const AppShell())),
+      AppScope(state: state, child: MaterialApp(home: const AppShell())),
     );
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -39,7 +39,7 @@ void main() {
     expect(state.isFasting(state.today), isFalse);
 
     await tester.pumpWidget(
-      MaterialApp(home: AppScope(state: state, child: const AppShell())),
+      AppScope(state: state, child: MaterialApp(home: const AppShell())),
     );
     await tester.pump(const Duration(milliseconds: 100));
 
