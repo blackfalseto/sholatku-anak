@@ -1,21 +1,40 @@
+import '../core/fasting.dart';
+
 /// Satu hari: sholat yang dicentang dan status puasa.
 class DayLog {
   final Set<String> prayers;
-  final bool fasting;
+  final FastingMode fastingMode;
 
-  const DayLog({this.prayers = const {}, this.fasting = false});
+  const DayLog({
+    this.prayers = const {},
+    this.fastingMode = FastingMode.none,
+  });
 
-  DayLog copyWith({Set<String>? prayers, bool? fasting}) => DayLog(
+  bool get fasting => fastingMode != FastingMode.none;
+
+  DayLog copyWith({Set<String>? prayers, FastingMode? fastingMode}) => DayLog(
         prayers: prayers ?? this.prayers,
-        fasting: fasting ?? this.fasting,
+        fastingMode: fastingMode ?? this.fastingMode,
       );
 
-  Map<String, dynamic> toJson() => {'p': prayers.toList(), 'f': fasting};
+  Map<String, dynamic> toJson() => {
+        'p': prayers.toList(),
+        'f': fastingMode == FastingMode.full,
+        'fm': fastingMode.name,
+      };
 
-  factory DayLog.fromJson(Map<String, dynamic> json) => DayLog(
-        prayers: (json['p'] as List? ?? []).cast<String>().toSet(),
-        fasting: json['f'] == true,
-      );
+  factory DayLog.fromJson(Map<String, dynamic> json) {
+    final legacy = json['f'] == true;
+    final modeName = json['fm'] as String?;
+    final mode = FastingMode.values.firstWhere(
+      (m) => m.name == modeName,
+      orElse: () => legacy ? FastingMode.full : FastingMode.none,
+    );
+    return DayLog(
+      prayers: (json['p'] as List? ?? []).cast<String>().toSet(),
+      fastingMode: mode,
+    );
+  }
 }
 
 class AppData {

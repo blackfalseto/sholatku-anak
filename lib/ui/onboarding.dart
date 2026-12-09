@@ -132,22 +132,22 @@ class _WelcomePage extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          width: 110,
-          height: 110,
-          alignment: Alignment.center,
+          width: 112,
+          height: 112,
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.mint,
             shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 3),
             boxShadow: [
               BoxShadow(
-                color: AppColors.teal.withOpacity(0.18),
+                color: AppColors.teal.withOpacity(0.2),
                 blurRadius: 26,
                 offset: const Offset(0, 12),
               ),
             ],
           ),
-          child: const Icon(Icons.mosque_rounded,
-              size: 58, color: AppColors.teal),
+          child: Image.asset('assets/icons/nav_fasting.png'),
         ),
         const SizedBox(height: 18),
         const Text(
@@ -171,12 +171,13 @@ class _WelcomePage extends StatelessWidget {
         ),
         const SizedBox(height: 26),
         const _Feature(
-            icon: Icons.schedule_rounded, text: 'Jadwal sholat sesuai kotamu'),
+            image: 'assets/icons/nav_schedule.png',
+            text: 'Jadwal sholat sesuai kotamu'),
         const _Feature(
-            icon: Icons.check_circle_rounded,
+            image: 'assets/icons/nav_stars.png',
             text: 'Centang sholat, kumpulkan bintang'),
         const _Feature(
-            icon: Icons.nights_stay_rounded,
+            image: 'assets/icons/nav_fasting.png',
             text: 'Catat puasa Ramadan & sunnah'),
         const SizedBox(height: 30),
         SizedBox(
@@ -192,10 +193,10 @@ class _WelcomePage extends StatelessWidget {
 }
 
 class _Feature extends StatelessWidget {
-  final IconData icon;
+  final String image;
   final String text;
 
-  const _Feature({required this.icon, required this.text});
+  const _Feature({required this.image, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +204,16 @@ class _Feature extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 12),
       child: Row(
         children: [
-          Icon(icon, size: 24, color: AppColors.teal),
+          Container(
+            width: 34,
+            height: 34,
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.mint,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Image.asset(image),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -246,7 +256,7 @@ class _ProfilePage extends StatelessWidget {
         children: [
           const SizedBox(height: 6),
           const Center(
-            child: IconBadge(icon: Icons.pets_rounded, color: AppColors.teal, size: 72),
+            child: KidMascot(size: 72),
           ),
           const SizedBox(height: 8),
           const Text(

@@ -2,6 +2,9 @@ import 'hijri_date.dart';
 
 enum FastingKind { ramadan, ayyamulBidh, monday, thursday, sunnah, none }
 
+/// Catatan puasa harian: tidak puasa, setengah hari, atau penuh.
+enum FastingMode { none, half, full }
+
 class FastingInfo {
   final FastingKind kind;
   final String title;

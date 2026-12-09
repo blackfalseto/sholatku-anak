@@ -13,6 +13,7 @@ class KidBadge {
   final String title;
   final String description;
   final IconData icon;
+  final String image;
   final bool unlocked;
 
   const KidBadge({
@@ -20,6 +21,7 @@ class KidBadge {
     required this.title,
     required this.description,
     required this.icon,
+    required this.image,
     required this.unlocked,
   });
 }
@@ -111,12 +113,20 @@ class AppState extends ChangeNotifier {
 
   bool isFasting(DateTime date) => logFor(date).fasting;
 
-  void toggleFasting(DateTime date) {
-    final key = dateKey(date);
-    final current = logFor(date);
-    data.logs[key] = current.copyWith(fasting: !current.fasting);
+  FastingMode fastingModeFor(DateTime date) => logFor(date).fastingMode;
+
+  void setFastingMode(DateTime date, FastingMode mode) {
+    data.logs[dateKey(date)] = logFor(date).copyWith(fastingMode: mode);
     _persist();
     notifyListeners();
+  }
+
+  void toggleFasting(DateTime date) {
+    final current = logFor(date).fastingMode;
+    setFastingMode(
+      date,
+      current == FastingMode.full ? FastingMode.none : FastingMode.full,
+    );
   }
 
   int starsFor(DateTime date) {
@@ -124,7 +134,8 @@ class AppState extends ChangeNotifier {
     final complete = kObligatoryPrayers.every(log.prayers.contains);
     var stars = log.prayers.length;
     if (complete) stars += 2;
-    if (log.fasting) stars += 3;
+    if (log.fastingMode == FastingMode.full) stars += 3;
+    if (log.fastingMode == FastingMode.half) stars += 1;
     return stars;
   }
 
@@ -147,7 +158,7 @@ class AppState extends ChangeNotifier {
   int get totalFastingDays {
     var sum = 0;
     data.logs.forEach((_, log) {
-      if (log.fasting) sum++;
+      if (log.fastingMode == FastingMode.full) sum++;
     });
     return sum;
   }
@@ -212,6 +223,7 @@ class AppState extends ChangeNotifier {
         title: 'Bintang Pertama',
         description: 'Kumpulkan 10 bintang',
         icon: Icons.star_rounded,
+        image: 'assets/icons/badge_first_star.png',
         unlocked: totalStars >= 10,
       ),
       KidBadge(
@@ -219,6 +231,7 @@ class AppState extends ChangeNotifier {
         title: 'Sahabat Subuh',
         description: 'Subuh 3 hari berturut',
         icon: Icons.wb_twilight_rounded,
+        image: 'assets/icons/badge_fajr.png',
         unlocked: subuhStreak >= 3,
       ),
       KidBadge(
@@ -226,6 +239,7 @@ class AppState extends ChangeNotifier {
         title: 'Puasa Perdana',
         description: 'Puasa 1 hari penuh',
         icon: Icons.nights_stay_rounded,
+        image: 'assets/icons/badge_fasting.png',
         unlocked: totalFastingDays >= 1,
       ),
       KidBadge(
@@ -233,6 +247,7 @@ class AppState extends ChangeNotifier {
         title: 'Sepekan Hebat',
         description: '7 hari sholat lengkap',
         icon: Icons.military_tech_rounded,
+        image: 'assets/icons/badge_week.png',
         unlocked: completeStreak >= 7,
       ),
       KidBadge(
@@ -240,6 +255,7 @@ class AppState extends ChangeNotifier {
         title: 'Ramadan 10 Hari',
         description: 'Puasa 10 hari Ramadan',
         icon: Icons.mosque_rounded,
+        image: 'assets/icons/badge_ramadan.png',
         unlocked: ramadanFasts >= 10,
       ),
       KidBadge(
@@ -247,6 +263,7 @@ class AppState extends ChangeNotifier {
         title: 'Bintang Emas',
         description: 'Kumpulkan 100 bintang',
         icon: Icons.emoji_events_rounded,
+        image: 'assets/icons/badge_gold.png',
         unlocked: totalStars >= 100,
       ),
     ];

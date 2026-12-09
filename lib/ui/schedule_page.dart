@@ -16,7 +16,7 @@ class SchedulePage extends StatefulWidget {
 }
 
 class _SchedulePageState extends State<SchedulePage> {
-  int _offset = 0; // hari relatif terhadap hari ini
+  int _offset = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +29,14 @@ class _SchedulePageState extends State<SchedulePage> {
 
     return AppBackground(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 26),
         children: [
           Row(
             children: [
-              const Expanded(
-                child: Text('Jadwal Sholat', style: kTitleStyle),
-              ),
+              Image.asset('assets/icons/nav_schedule.png',
+                  width: 40, height: 40),
+              const SizedBox(width: 10),
+              const Expanded(child: Text('Jadwal Sholat', style: kTitleStyle)),
               Pill(
                 label: state.city.timezoneLabel,
                 icon: Icons.public_rounded,
@@ -44,11 +45,11 @@ class _SchedulePageState extends State<SchedulePage> {
           ),
           const SizedBox(height: 14),
           SoftCard(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.all(14),
             onTap: () async {
               final picked =
                   await showCityPicker(context, selectedId: state.city.id);
-              if (picked != null) {
+              if (picked != null && context.mounted) {
                 await state.saveProfile(
                   name: state.data.name,
                   cityId: picked.id,
@@ -59,10 +60,16 @@ class _SchedulePageState extends State<SchedulePage> {
             },
             child: Row(
               children: [
-                const IconBadge(
-                  icon: Icons.location_on_rounded,
-                  color: AppColors.teal,
-                  size: 40,
+                Container(
+                  width: 46,
+                  height: 46,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.mint,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.place_rounded,
+                      color: AppColors.tealDark, size: 26),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -71,25 +78,28 @@ class _SchedulePageState extends State<SchedulePage> {
                     children: [
                       Text(
                         '${state.city.name}, ${state.city.province}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 15, fontWeight: FontWeight.w800),
+                            fontSize: 15, fontWeight: FontWeight.w900),
                       ),
-                      const SizedBox(height: 2),
                       Text(
                         '${state.method.label} · ${state.method.hint}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: kCaptionStyle,
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.edit_outlined,
-                    size: 18, color: AppColors.inkSoft),
+                const Icon(Icons.chevron_right_rounded,
+                    color: AppColors.inkSoft),
               ],
             ),
           ),
           const SizedBox(height: 14),
           SizedBox(
-            height: 76,
+            height: 82,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: 7,
@@ -103,14 +113,14 @@ class _SchedulePageState extends State<SchedulePage> {
                     onTap: () => setState(() => _offset = dayOffset),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      width: 60,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      width: 62,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: selected ? AppColors.teal : Colors.white,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color:
-                              selected ? AppColors.teal : AppColors.locked,
+                          color: selected ? AppColors.teal : AppColors.border,
+                          width: 1.5,
                         ),
                       ),
                       child: Column(
@@ -122,27 +132,29 @@ class _SchedulePageState extends State<SchedulePage> {
                                 : weekdayName(day).substring(0, 3),
                             style: TextStyle(
                               fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color:
-                                  selected ? Colors.white70 : AppColors.inkSoft,
+                              fontWeight: FontWeight.w800,
+                              color: selected
+                                  ? Colors.white
+                                  : AppColors.inkSoft,
                             ),
                           ),
-                          const SizedBox(height: 2),
                           Text(
                             '${day.day}',
                             style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 19,
                               fontWeight: FontWeight.w900,
-                              color: selected ? Colors.white : AppColors.ink,
+                              color:
+                                  selected ? Colors.white : AppColors.ink,
                             ),
                           ),
                           Text(
                             monthNames[day.month - 1].substring(0, 3),
                             style: TextStyle(
                               fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color:
-                                  selected ? Colors.white70 : AppColors.inkSoft,
+                              fontWeight: FontWeight.w700,
+                              color: selected
+                                  ? Colors.white
+                                  : AppColors.inkSoft,
                             ),
                           ),
                         ],
@@ -153,7 +165,7 @@ class _SchedulePageState extends State<SchedulePage> {
               },
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Row(
             children: [
               Expanded(
@@ -162,7 +174,6 @@ class _SchedulePageState extends State<SchedulePage> {
                   style: kSectionStyle,
                 ),
               ),
-              const SizedBox(width: 8),
               Flexible(
                 child: Text(
                   hijri.shortLabel,
@@ -175,7 +186,7 @@ class _SchedulePageState extends State<SchedulePage> {
           ),
           const SizedBox(height: 10),
           SoftCard(
-            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
             child: Column(
               children: [
                 for (final key in PrayerTimes.order)
@@ -191,21 +202,31 @@ class _SchedulePageState extends State<SchedulePage> {
             ),
           ),
           const SizedBox(height: 14),
-          const SoftCard(
+          SoftCard(
             color: AppColors.skySoft,
+            padding: const EdgeInsets.all(14),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.lightbulb_rounded, color: Color(0xFF6B7A8C)),
-                SizedBox(width: 10),
-                Expanded(
+                Container(
+                  width: 38,
+                  height: 38,
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Image.asset('assets/icons/nav_stars.png'),
+                ),
+                const SizedBox(width: 10),
+                const Expanded(
                   child: Text(
                     'Waktu sholat dihitung dari koordinat kota. Selisih 1-2 menit '
                     'dengan jadwal masjid bisa terjadi. Imsak dan Terbit bukan '
                     'waktu sholat, hanya penanda.',
                     style: TextStyle(
                         fontSize: 12.5,
-                        height: 1.45,
+                        height: 1.5,
                         color: AppColors.inkSoft),
                   ),
                 ),
@@ -213,8 +234,7 @@ class _SchedulePageState extends State<SchedulePage> {
             ),
           ),
           const SizedBox(height: 14),
-          if (_offset == 0)
-            _TodayChecklist(today: today, state: state),
+          if (_offset == 0) _TodayChecklist(today: today, state: state),
         ],
       ),
     );
@@ -249,15 +269,24 @@ class _TimeRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 3),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
         color: highlight ? AppColors.mint : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
         children: [
-          PrayerIcon(prayerKey: labelKey, size: 36),
-          const SizedBox(width: 12),
+          Container(
+            width: 44,
+            height: 44,
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: kPrayerTileColor[labelKey] ?? AppColors.mint,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Image.asset(kPrayerIcon[labelKey] ?? kPrayerIcon['dhuhr']!),
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: Row(
               children: [
@@ -269,14 +298,18 @@ class _TimeRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight:
-                          highlight ? FontWeight.w800 : FontWeight.w600,
+                          highlight ? FontWeight.w900 : FontWeight.w700,
                       color: dim ? AppColors.inkSoft : AppColors.ink,
                     ),
                   ),
                 ),
                 if (highlight) ...[
                   const SizedBox(width: 8),
-                  const Pill(label: 'Berikutnya', background: AppColors.teal, foreground: Colors.white),
+                  const Pill(
+                    label: 'Berikutnya',
+                    background: AppColors.teal,
+                    foreground: Colors.white,
+                  ),
                 ],
               ],
             ),
@@ -285,7 +318,7 @@ class _TimeRow extends StatelessWidget {
             formatClock(time),
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w900,
               color: dim ? AppColors.inkSoft : AppColors.ink,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
@@ -309,9 +342,11 @@ class _TodayChecklist extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text('Centang sholatmu', style: kSectionStyle),
-          const SizedBox(height: 4),
-          const Text('Ketuk untuk menandai sudah sholat.',
-              style: kCaptionStyle),
+          const SizedBox(height: 2),
+          const Text(
+            'Ketuk untuk menandai sudah sholat.',
+            style: kCaptionStyle,
+          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -320,7 +355,7 @@ class _TodayChecklist extends StatelessWidget {
               for (final key in kPrayerKeys)
                 _Chip(
                   label: kPrayerShort[key] ?? key,
-                  icon: kPrayerIcons[key] ?? Icons.mosque_rounded,
+                  image: kPrayerIcon[key] ?? kPrayerIcon['dhuhr']!,
                   done: state.isPrayerDone(key, today),
                   onTap: () => state.togglePrayer(key, today),
                 ),
@@ -334,13 +369,13 @@ class _TodayChecklist extends StatelessWidget {
 
 class _Chip extends StatelessWidget {
   final String label;
-  final IconData icon;
+  final String image;
   final bool done;
   final VoidCallback onTap;
 
   const _Chip({
     required this.label,
-    required this.icon,
+    required this.image,
     required this.done,
     required this.onTap,
   });
@@ -351,28 +386,25 @@ class _Chip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
         decoration: BoxDecoration(
           color: done ? AppColors.teal : Colors.white,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: done ? AppColors.teal : AppColors.locked,
+            color: done ? AppColors.teal : AppColors.border,
+            width: 1.5,
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 15,
-              color: done ? Colors.white : AppColors.tealDark,
-            ),
+            Image.asset(image, width: 20, height: 20),
             const SizedBox(width: 6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w800,
                 color: done ? Colors.white : AppColors.ink,
               ),
             ),

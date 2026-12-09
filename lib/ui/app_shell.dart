@@ -23,27 +23,11 @@ class _AppShellState extends State<AppShell> {
     ProgressPage(),
   ];
 
-  static const _destinations = [
-    NavigationDestination(
-      icon: Icon(Icons.home_outlined),
-      selectedIcon: Icon(Icons.home_rounded),
-      label: 'Beranda',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.schedule_outlined),
-      selectedIcon: Icon(Icons.schedule_rounded),
-      label: 'Jadwal',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.nightlight_outlined),
-      selectedIcon: Icon(Icons.nightlight_round),
-      label: 'Puasa',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.star_outline_rounded),
-      selectedIcon: Icon(Icons.star_rounded),
-      label: 'Bintang',
-    ),
+  static const _tabs = [
+    ('Beranda', 'assets/icons/nav_home.png'),
+    ('Jadwal', 'assets/icons/nav_schedule.png'),
+    ('Puasa', 'assets/icons/nav_fasting.png'),
+    ('Bintang', 'assets/icons/nav_stars.png'),
   ];
 
   @override
@@ -53,6 +37,7 @@ class _AppShellState extends State<AppShell> {
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
           boxShadow: [
             BoxShadow(
               color: AppColors.tealDark.withOpacity(0.08),
@@ -63,36 +48,71 @@ class _AppShellState extends State<AppShell> {
         ),
         child: SafeArea(
           top: false,
-          child: NavigationBarTheme(
-            data: NavigationBarThemeData(
-              backgroundColor: Colors.white,
-              indicatorColor: AppColors.mint,
-              labelTextStyle: WidgetStateProperty.resolveWith(
-                (states) => TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: states.contains(WidgetState.selected)
-                      ? AppColors.tealDark
-                      : AppColors.inkSoft,
-                ),
-              ),
-              iconTheme: WidgetStateProperty.resolveWith(
-                (states) => IconThemeData(
-                  size: 24,
-                  color: states.contains(WidgetState.selected)
-                      ? AppColors.tealDark
-                      : AppColors.inkSoft,
-                ),
-              ),
-            ),
-            child: NavigationBar(
-              height: 66,
-              selectedIndex: _index,
-              onDestinationSelected: (value) =>
-                  setState(() => _index = value),
-              destinations: _destinations,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
+            child: Row(
+              children: [
+                for (var i = 0; i < _tabs.length; i++)
+                  Expanded(
+                    child: _NavButton(
+                      label: _tabs[i].$1,
+                      asset: _tabs[i].$2,
+                      selected: i == _index,
+                      onTap: () => setState(() => _index = i),
+                    ),
+                  ),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  final String label;
+  final String asset;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _NavButton({
+    required this.label,
+    required this.asset,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.mint : Colors.transparent,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Opacity(
+              opacity: selected ? 1 : 0.62,
+              child: Image.asset(asset, width: 27, height: 27),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w900,
+                color: selected ? AppColors.tealDark : AppColors.inkSoft,
+              ),
+            ),
+          ],
         ),
       ),
     );
