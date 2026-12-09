@@ -88,26 +88,30 @@ class _CitySheetState extends State<_CitySheet> {
                     itemBuilder: (context, index) {
                       final city = results[index];
                       final selected = city.id == widget.selectedId;
-                      return ListTile(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14)),
-                        leading: Text(
-                          city.timezoneHours == 7
-                              ? '🌴'
-                              : city.timezoneHours == 8
-                                  ? '🏝️'
-                                  : '🌊',
-                          style: const TextStyle(fontSize: 22),
+                      return Material(
+                        type: MaterialType.transparency,
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                          leading: Text(
+                            city.timezoneHours == 7
+                                ? '🌴'
+                                : city.timezoneHours == 8
+                                    ? '🏝️'
+                                    : '🌊',
+                            style: const TextStyle(fontSize: 22),
+                          ),
+                          title: Text(city.name,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w700)),
+                          subtitle:
+                              Text('${city.province} · ${city.timezoneLabel}'),
+                          trailing: selected
+                              ? const Icon(Icons.check_circle_rounded,
+                                  color: AppColors.teal)
+                              : null,
+                          onTap: () => Navigator.of(context).pop(city),
                         ),
-                        title: Text(city.name,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w700)),
-                        subtitle: Text('${city.province} · ${city.timezoneLabel}'),
-                        trailing: selected
-                            ? const Icon(Icons.check_circle_rounded,
-                                color: AppColors.teal)
-                            : null,
-                        onTap: () => Navigator.of(context).pop(city),
                       );
                     },
                   ),

@@ -180,20 +180,25 @@ class _SettingsPageState extends State<SettingsPage> {
                         fontSize: 13, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 for (final method in CalcMethod.values)
-                  RadioListTile<CalcMethod>(
-                    value: method,
-                    groupValue: _method,
-                    onChanged: (value) {
-                      if (value != null) setState(() => _method = value);
-                    },
-                    contentPadding: EdgeInsets.zero,
-                    dense: true,
-                    activeColor: AppColors.teal,
-                    title: Text(method.label,
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w700)),
-                    subtitle: Text(method.hint,
-                        style: const TextStyle(fontSize: 11.5)),
+                  // Material transparan supaya ListTile punya ancestor
+                  // Material dan tidak bentrok dengan latar SoftCard.
+                  Material(
+                    type: MaterialType.transparency,
+                    child: RadioListTile<CalcMethod>(
+                      value: method,
+                      groupValue: _method,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _method = value);
+                      },
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      activeColor: AppColors.teal,
+                      title: Text(method.label,
+                          style: const TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.w700)),
+                      subtitle: Text(method.hint,
+                          style: const TextStyle(fontSize: 11.5)),
+                    ),
                   ),
                 const Divider(height: 22),
                 Row(
