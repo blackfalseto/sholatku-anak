@@ -40,7 +40,12 @@ class ProgressPage extends StatelessWidget {
               Icon(Icons.calendar_month_rounded,
                   size: 18, color: AppColors.tealDark),
               SizedBox(width: 6),
-              Text('7 Hari Terakhir', style: kSectionStyle),
+              Expanded(
+                child: Text('7 Hari Terakhir',
+                    style: kSectionStyle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
+              ),
             ],
           ),
           const SizedBox(height: 10),

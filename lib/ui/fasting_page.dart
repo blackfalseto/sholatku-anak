@@ -61,7 +61,10 @@ class FastingPage extends StatelessWidget {
               Icon(Icons.event_available_rounded,
                   size: 18, color: AppColors.tealDark),
               SizedBox(width: 6),
-              Text('Puasa Sunnah Terdekat', style: kSectionStyle),
+              Expanded(
+                child: Text('Puasa Sunnah Terdekat', style: kSectionStyle,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -85,7 +88,10 @@ class FastingPage extends StatelessWidget {
             children: [
               Icon(Icons.menu_book_rounded, size: 18, color: AppColors.tealDark),
               SizedBox(width: 6),
-              Text('Kenali Puasa Kita', style: kSectionStyle),
+              Expanded(
+                child: Text('Kenali Puasa Kita', style: kSectionStyle,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -117,7 +123,10 @@ class FastingPage extends StatelessWidget {
             children: [
               Icon(Icons.history_rounded, size: 18, color: AppColors.tealDark),
               SizedBox(width: 6),
-              Text('Riwayat Puasa', style: kSectionStyle),
+              Expanded(
+                child: Text('Riwayat Puasa', style: kSectionStyle,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
             ],
           ),
           const SizedBox(height: 10),
