@@ -288,13 +288,14 @@ class _TimeRow extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  Text(
                     label,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight:
@@ -302,16 +303,16 @@ class _TimeRow extends StatelessWidget {
                       color: dim ? AppColors.inkSoft : AppColors.ink,
                     ),
                   ),
-                ),
-                if (highlight) ...[
-                  const SizedBox(width: 8),
-                  const Pill(
-                    label: 'Berikutnya',
-                    background: AppColors.teal,
-                    foreground: Colors.white,
-                  ),
+                  if (highlight) ...[
+                    const SizedBox(width: 8),
+                    const Pill(
+                      label: 'Berikutnya',
+                      background: AppColors.teal,
+                      foreground: Colors.white,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
           Text(
