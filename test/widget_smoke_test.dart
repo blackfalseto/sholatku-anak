@@ -22,7 +22,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.textContaining('Aisyah'), findsOneWidget);
-    expect(find.text('Sholat hari ini'), findsOneWidget);
+    expect(find.text('Sholat Hari Ini'), findsOneWidget);
     expect(find.text('Bintang'), findsOneWidget);
 
     // Lepas timer countdown supaya tidak ada timer menggantung.

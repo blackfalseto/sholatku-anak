@@ -55,6 +55,7 @@ class _AppShellState extends State<AppShell> {
                 for (var i = 0; i < _tabs.length; i++)
                   Expanded(
                     child: _NavButton(
+                      key: ValueKey('nav-${_tabs[i].$1}'),
                       label: _tabs[i].$1,
                       asset: _tabs[i].$2,
                       selected: i == _index,
@@ -77,6 +78,7 @@ class _NavButton extends StatelessWidget {
   final VoidCallback onTap;
 
   const _NavButton({
+    super.key,
     required this.label,
     required this.asset,
     required this.selected,

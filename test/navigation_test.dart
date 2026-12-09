@@ -7,10 +7,7 @@ import 'package:sholatku/main.dart';
 import 'package:sholatku/ui/app_shell.dart';
 import 'package:sholatku/ui/settings_page.dart';
 
-Finder navItem(String label) => find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.text(label),
-    );
+Finder navItem(String label) => find.byKey(ValueKey('nav-$label'));
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
