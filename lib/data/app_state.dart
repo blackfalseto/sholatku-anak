@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/cities.dart';
+import '../core/fasting.dart';
 import '../core/hijri_date.dart';
 import '../core/prayer_times.dart';
 import 'models.dart';
