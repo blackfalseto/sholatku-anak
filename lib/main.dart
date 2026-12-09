@@ -19,11 +19,13 @@ class SholatkuApp extends StatefulWidget {
 
 class _SholatkuAppState extends State<SholatkuApp> {
   late final AppState _state;
+  late final Future<void> _bootstrap;
 
   @override
   void initState() {
     super.initState();
     _state = AppState();
+    _bootstrap = _state.load();
   }
 
   @override

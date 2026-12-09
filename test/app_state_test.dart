@@ -1,6 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sholatku/core/cities.dart';
-import 'package:sholatku/core/hijri_date.dart';
 import 'package:sholatku/core/prayer_times.dart';
 import 'package:sholatku/data/app_state.dart';
 import 'package:sholatku/data/models.dart';

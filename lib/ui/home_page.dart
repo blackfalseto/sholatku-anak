@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/content.dart';
 import '../core/fasting.dart';
 import '../core/hijri_date.dart';
 import '../core/next_prayer.dart';

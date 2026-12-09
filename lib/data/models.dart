@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 /// Satu hari: sholat yang dicentang dan status puasa.
 class DayLog {
   final Set<String> prayers;

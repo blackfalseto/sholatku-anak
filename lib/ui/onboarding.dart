@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../core/cities.dart';
 import '../core/theme.dart';
-import '../data/app_state.dart';
 import '../main.dart' show AppScope;
 import 'city_picker.dart';
+import 'widgets.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
