@@ -154,11 +154,11 @@ class PrayerTimes {
   }
 
   DateTime _toDateTime(DateTime date, double hours) {
-    var h = hours + timezoneHours - longitude / 15.0;
-    h = _fixHour(h);
-    var minutes = (h * 60).round();
-    final dayShift = minutes ~/ (24 * 60);
-    minutes = minutes % (24 * 60);
+    // Jangan dibulatkan ke 0-24 jam: waktu lintang tinggi bisa melewati
+    // tengah malam, dan pergeseran harinya harus ikut terbawa.
+    final total = ((hours + timezoneHours - longitude / 15.0) * 60).round();
+    final dayShift = (total / (24 * 60)).floor();
+    final minutes = total % (24 * 60);
     final base = DateTime(date.year, date.month, date.day);
     return base.add(Duration(days: dayShift, minutes: minutes));
   }

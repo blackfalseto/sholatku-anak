@@ -38,7 +38,12 @@ class AppState extends ChangeNotifier {
 
   Future<void> load() async {
     if (loaded) return;
-    _prefs = await SharedPreferences.getInstance();
+    try {
+      _prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      // Plugin tidak tersedia (mis. di unit test): jalan tanpa penyimpanan.
+      _prefs = null;
+    }
     final raw = _prefs?.getString(_prefsKey);
     if (raw != null) {
       try {

@@ -2,9 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sholatku/core/prayer_times.dart';
 import 'package:sholatku/data/app_state.dart';
 import 'package:sholatku/data/models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
   group('State dan bintang', () {
     test('Satu hari penuh + puasa memberi 10 bintang', () {
