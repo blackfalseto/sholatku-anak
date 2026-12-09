@@ -152,12 +152,21 @@ class _SchedulePageState extends State<SchedulePage> {
           const SizedBox(height: 16),
           Row(
             children: [
-              Text(
-                _offset == 0 ? 'Hari ini' : weekdayName(date),
-                style: kSectionStyle,
+              Expanded(
+                child: Text(
+                  _offset == 0 ? 'Hari ini' : weekdayName(date),
+                  style: kSectionStyle,
+                ),
               ),
-              const Spacer(),
-              Text(hijri.shortLabel, style: kCaptionStyle),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  hijri.shortLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: kCaptionStyle,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -248,12 +257,17 @@ class _TimeRow extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: highlight ? FontWeight.w800 : FontWeight.w600,
-                    color: dim ? AppColors.inkSoft : AppColors.ink,
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight:
+                          highlight ? FontWeight.w800 : FontWeight.w600,
+                      color: dim ? AppColors.inkSoft : AppColors.ink,
+                    ),
                   ),
                 ),
                 if (highlight) ...[

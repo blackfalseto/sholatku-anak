@@ -240,17 +240,21 @@ class _NextPrayerCardState extends State<_NextPrayerCard> {
               const Icon(Icons.timer_outlined,
                   size: 15, color: Colors.white70),
               const SizedBox(width: 6),
-              Text(
-                left.isNegative
-                    ? 'Sudah masuk waktunya'
-                    : '${countdownLabel(left)} lagi',
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  left.isNegative
+                      ? 'Sudah masuk waktunya'
+                      : '${countdownLabel(left)} lagi',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 clockCountdown(left),
                 style: const TextStyle(

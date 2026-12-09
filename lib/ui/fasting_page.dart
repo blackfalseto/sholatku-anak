@@ -328,12 +328,18 @@ class _SuggestionRow extends StatelessWidget {
               ],
             ),
           ),
-          Text(
-            '${suggestion.hijri.day} ${suggestion.hijri.monthName}',
-            style: const TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w600,
-                color: AppColors.inkSoft),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              '${suggestion.hijri.day} ${suggestion.hijri.monthName}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.inkSoft),
+            ),
           ),
         ],
       ),
@@ -432,9 +438,14 @@ class _FastingHistory extends StatelessWidget {
                           fontSize: 13, fontWeight: FontWeight.w600),
                     ),
                   ),
-                  Text(
-                    state.hijriFor(day).shortLabel,
-                    style: kCaptionStyle,
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      state.hijriFor(day).shortLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: kCaptionStyle,
+                    ),
                   ),
                 ],
               ),
