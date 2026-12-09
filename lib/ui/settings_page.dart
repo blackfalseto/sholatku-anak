@@ -82,8 +82,10 @@ class _SettingsPageState extends State<SettingsPage> {
         ],
       ),
     );
-    if (ok == true) {
-      await AppScope.read(context).resetAll();
+    if (ok != true || !mounted) return;
+    {
+      final state = AppScope.read(context);
+      await state.resetAll();
       if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
@@ -231,7 +233,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ],
                 ),
-                Text(
+                const Text(
                   'Ubah bila tanggal hijriah di kotamu berbeda 1 hari dengan '
                   'pengumuman resmi.',
                   style: kCaptionStyle,

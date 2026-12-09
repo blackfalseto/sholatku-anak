@@ -243,7 +243,7 @@ class _TimeRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(emoji, style: TextStyle(fontSize: 20)),
+          Text(emoji, style: const TextStyle(fontSize: 20)),
           const SizedBox(width: 12),
           Expanded(
             child: Row(

@@ -478,7 +478,7 @@ class _FastingCard extends StatelessWidget {
                 ),
               ),
               if (fasting.kind == FastingKind.ramadan)
-                Pill(
+                const Pill(
                   label: 'Ramadan',
                   background: AppColors.amberSoft,
                   foreground: const Color(0xFF8A5A00),

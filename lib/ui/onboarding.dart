@@ -153,9 +153,9 @@ class _WelcomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 26),
-        _Feature(emoji: '⏰', text: 'Jadwal sholat sesuai kotamu'),
-        _Feature(emoji: '✅', text: 'Centang sholat, kumpulkan bintang'),
-        _Feature(emoji: '🌙', text: 'Catat puasa Ramadan & sunnah'),
+        const _Feature(emoji: '⏰', text: 'Jadwal sholat sesuai kotamu'),
+        const _Feature(emoji: '✅', text: 'Centang sholat, kumpulkan bintang'),
+        const _Feature(emoji: '🌙', text: 'Catat puasa Ramadan & sunnah'),
         const SizedBox(height: 30),
         SizedBox(
           width: double.infinity,

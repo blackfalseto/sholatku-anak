@@ -20,7 +20,7 @@ class ProgressPage extends StatelessWidget {
         children: [
           const Text('Bintang & Lencana', style: kTitleStyle),
           const SizedBox(height: 6),
-          Text(
+          const Text(
             'Kumpulkan bintang dari sholat dan puasa. Setiap 10 bintang, '
             'levelmu naik!',
             style: kBodyStyle,
@@ -75,7 +75,7 @@ class ProgressPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          SectionHeader(title: 'Lencana (${unlocked}/${badges.length})'),
+          SectionHeader(title: 'Lencana ($unlocked/${badges.length})'),
           GridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

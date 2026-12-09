@@ -53,11 +53,27 @@ jobs:
       - name: Pasang ikon
         run: dart run flutter_launcher_icons
       - name: Build iOS (tanpa tanda tangan)
-        run: flutter build ios --release --no-codesign
+        run: |
+          # Flutter tetap meminta Development Team di akhir proses, padahal
+          # Xcode sudah selesai membangun Runner.app tanpa tanda tangan.
+          # Lanjutkan selama bundle-nya benar-benar ada.
+          set +e
+          flutter build ios --release --no-codesign
+          status=$?
+          set -e
+          if [ ! -d build/ios/iphoneos/Runner.app ]; then
+            echo "Runner.app tidak dihasilkan, build gagal."
+            exit 1
+          fi
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Flutter keluar dengan kode $status (butuh Development Team), tetapi Runner.app sudah terbentuk."
+          fi
+          test -f build/ios/iphoneos/Runner.app/Frameworks/App.framework/App
       - name: Arsipkan Runner.app
         run: |
           cd build/ios/iphoneos
           zip -qry SholatkuAnak-unsigned.app.zip Runner.app
+          ls -lh SholatkuAnak-unsigned.app.zip
       - uses: actions/upload-artifact@v4
         with:
           name: sholatku-ios-unsigned

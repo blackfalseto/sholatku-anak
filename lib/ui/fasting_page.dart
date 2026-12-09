@@ -165,7 +165,7 @@ class _FastingPageState extends State<FastingPage> {
           ),
           const SizedBox(height: 18),
           const SectionHeader(title: 'Kenali puasa kita'),
-          _InfoCard(
+          const _InfoCard(
             emoji: '🌙',
             title: 'Puasa Ramadan',
             body:
@@ -174,7 +174,7 @@ class _FastingPageState extends State<FastingPage> {
             color: AppColors.skySoft,
           ),
           const SizedBox(height: 10),
-          _InfoCard(
+          const _InfoCard(
             emoji: '🌤️',
             title: 'Puasa Senin & Kamis',
             body:
@@ -183,7 +183,7 @@ class _FastingPageState extends State<FastingPage> {
             color: AppColors.mint,
           ),
           const SizedBox(height: 10),
-          _InfoCard(
+          const _InfoCard(
             emoji: '🌕',
             title: 'Puasa Ayyamul Bidh',
             body:
