@@ -1,8 +1,20 @@
 # Sholatku Anak 🕌
 
+[![Build](https://github.com/blackfalseto/sholatku-anak/actions/workflows/build.yml/badge.svg)](https://github.com/blackfalseto/sholatku-anak/actions/workflows/build.yml)
+
 Aplikasi jadwal sholat dan puasa interaktif untuk anak-anak, dibuat dengan
 Flutter (Android & iOS). Desain ramah anak, bahasa Indonesia, tanpa iklan,
 tanpa akun, semua data tersimpan di perangkat.
+
+## Unduh
+
+Rilis terkompilasi ada di [halaman Releases](https://github.com/blackfalseto/sholatku-anak/releases)
+dan juga dibangun otomatis di tab **Actions** (artefak `sholatku-apk` dan
+`sholatku-ios-unsigned`).
+
+- **Android**: pasang APK langsung.
+- **iOS**: `Runner.app` tanpa tanda tangan; tandatangani dulu
+  (AltStore/SideStore/Xcode) sebelum dipasang.
 
 ## Fitur
 
@@ -48,15 +60,6 @@ flutter build ios --release --no-codesign
 GitHub Actions (`build.yml`) otomatis membuat APK release dan Runner.app
 iOS tanpa tanda tangan di tab **Actions**.
 
-## Memasang di HP
-
-**Android**: unduh `sholatku-apk` dari artefak Actions, buka APK-nya, izinkan
-"instal dari sumber tak dikenal" bila diminta.
-
-**iOS**: artefak `sholatku-ios-unsigned` berisi Runner.app tanpa tanda tangan.
-Untuk memasang di iPhone, tanda tangani dulu dengan sertifikatmu (mis. via
-AltStore/SideStore atau Xcode free account), lalu instal.
-
 ## Catatan teknis
 
 - Waktu sholat dihitung dari koordinat kota; bisa berbeda 1-2 menit dari
@@ -64,3 +67,6 @@ AltStore/SideStore atau Xcode free account), lalu instal.
 - Tanggal hijriah memakai kalender Umm al-Qura (paket `hijri`) dan bisa
   dikoreksi ±2 hari di pengaturan untuk menyesuaikan keputusan pemerintah.
 - Aplikasi ini tidak memakai izin apa pun (tanpa lokasi, tanpa internet).
+- `flutter build ios --no-codesign` di runner CI tetap menuntut Development
+  Team di akhir proses; workflow memeriksa `Runner.app` yang sudah terbentuk
+  dan melanjutkannya.
