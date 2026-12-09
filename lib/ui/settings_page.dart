@@ -274,7 +274,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800)),
-                          Text('Versi 1.1.0',
+                          Text('Versi 1.2.0',
                               style: kCaptionStyle),
                         ],
                       ),
