@@ -41,7 +41,7 @@ class _SholatkuAppState extends State<SholatkuApp> {
     return AppScope(
       state: _state,
       child: MaterialApp(
-        title: 'Sholatku Anak',
+        title: 'Sholatyuknak',
         debugShowCheckedModeBanner: false,
         theme: buildAppTheme(),
         home: FutureBuilder<void>(
@@ -82,10 +82,10 @@ class _SplashScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('🕌', style: TextStyle(fontSize: 64)),
+              Icon(Icons.mosque_rounded, size: 64, color: AppColors.teal),
               SizedBox(height: 16),
               Text(
-                'Sholatku Anak',
+                'Sholatyuknak',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,

@@ -59,7 +59,11 @@ class _SchedulePageState extends State<SchedulePage> {
             },
             child: Row(
               children: [
-                const Text('📍', style: TextStyle(fontSize: 20)),
+                const IconBadge(
+                  icon: Icons.location_on_rounded,
+                  color: AppColors.teal,
+                  size: 40,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -177,7 +181,7 @@ class _SchedulePageState extends State<SchedulePage> {
                 for (final key in PrayerTimes.order)
                   if (times[key] != null)
                     _TimeRow(
-                      emoji: kPrayerEmoji[key] ?? '🕌',
+                      labelKey: key,
                       label: PrayerTimes.labels[key] ?? key,
                       time: times[key]!,
                       highlight: next == key,
@@ -192,7 +196,7 @@ class _SchedulePageState extends State<SchedulePage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('💡', style: TextStyle(fontSize: 18)),
+                Icon(Icons.lightbulb_rounded, color: Color(0xFF6B7A8C)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -227,7 +231,7 @@ class _SchedulePageState extends State<SchedulePage> {
 }
 
 class _TimeRow extends StatelessWidget {
-  final String emoji;
+  final String labelKey;
   final String label;
   final DateTime time;
   final bool highlight;
@@ -252,7 +256,7 @@ class _TimeRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 20)),
+          PrayerIcon(prayerKey: labelKey, size: 36),
           const SizedBox(width: 12),
           Expanded(
             child: Row(

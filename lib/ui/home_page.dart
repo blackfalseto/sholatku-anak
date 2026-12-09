@@ -86,7 +86,7 @@ class _Header extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                '$name 👋',
+                name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -98,7 +98,8 @@ class _Header extends StatelessWidget {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Text('📍', style: TextStyle(fontSize: 11)),
+                  Icon(Icons.location_on_rounded,
+                      size: 13, color: AppColors.inkSoft),
                   const SizedBox(width: 3),
                   Flexible(
                     child: Text(
@@ -203,8 +204,20 @@ class _NextPrayerCardState extends State<_NextPrayerCard> {
                 ),
               ),
               const Spacer(),
-              Text(kPrayerEmoji[info.key] ?? '🕌',
-                  style: const TextStyle(fontSize: 24)),
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.18),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  kPrayerIcons[info.key] ?? Icons.mosque_rounded,
+                  color: Colors.white,
+                  size: 21,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -379,8 +392,14 @@ class _PrayerTileState extends State<_PrayerTile> {
             ),
             child: Column(
               children: [
-                Text(kPrayerEmoji[widget.prayerKey] ?? '🕌',
-                    style: const TextStyle(fontSize: 20)),
+                if (done)
+                  Icon(
+                    kPrayerIcons[widget.prayerKey] ?? Icons.mosque_rounded,
+                    color: Colors.white,
+                    size: 24,
+                  )
+                else
+                  PrayerIcon(prayerKey: widget.prayerKey, size: 34),
                 const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
@@ -442,6 +461,20 @@ class _PrayerTileState extends State<_PrayerTile> {
   }
 }
 
+IconData _fastingIcon(FastingKind kind) {
+  switch (kind) {
+    case FastingKind.ramadan:
+      return Icons.nights_stay_rounded;
+    case FastingKind.ayyamulBidh:
+      return Icons.brightness_6_rounded;
+    case FastingKind.monday:
+    case FastingKind.thursday:
+      return Icons.wb_sunny_outlined;
+    case FastingKind.none:
+      return Icons.eco_outlined;
+  }
+}
+
 class _FastingCard extends StatelessWidget {
   final FastingInfo fasting;
   final bool done;
@@ -464,7 +497,13 @@ class _FastingCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(fasting.emoji, style: const TextStyle(fontSize: 26)),
+              IconBadge(
+                icon: _fastingIcon(fasting.kind),
+                color: fasting.kind == FastingKind.none
+                    ? AppColors.inkSoft
+                    : AppColors.teal,
+                size: 42,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -532,7 +571,7 @@ class _StarsCard extends StatelessWidget {
       borderColor: AppColors.amber.withOpacity(0.35),
       child: Row(
         children: [
-          const Text('🌟', style: TextStyle(fontSize: 34)),
+          IconBadge(icon: Icons.star_rounded, color: const Color(0xFFB45309), size: 40, background: Colors.white),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

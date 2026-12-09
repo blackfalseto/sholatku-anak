@@ -1,4 +1,4 @@
-# Sholatku Anak 🕌
+# Sholatyuknak 🕌
 
 [![Build](https://github.com/blackfalseto/sholatku-anak/actions/workflows/build.yml/badge.svg)](https://github.com/blackfalseto/sholatku-anak/actions/workflows/build.yml)
 

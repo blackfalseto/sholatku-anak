@@ -62,7 +62,12 @@ class _FastingPageState extends State<FastingPage> {
               children: [
                 Row(
                   children: [
-                    Text(info.emoji, style: const TextStyle(fontSize: 30)),
+                    IconBadge(
+                      icon: _fastingIcon(info.kind),
+                      color: Colors.white,
+                      background: Colors.white.withOpacity(0.16),
+                      size: 44,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -175,7 +180,7 @@ class _FastingPageState extends State<FastingPage> {
           ),
           const SizedBox(height: 10),
           const _InfoCard(
-            emoji: '🌤️',
+            icon: Icons.wb_sunny_rounded,
             title: 'Puasa Senin & Kamis',
             body:
                 'Sunnah yang rutin dilakukan Nabi ﷺ. Boleh dipilih salah satu '
@@ -184,7 +189,7 @@ class _FastingPageState extends State<FastingPage> {
           ),
           const SizedBox(height: 10),
           const _InfoCard(
-            emoji: '🌕',
+            icon: Icons.brightness_6_rounded,
             title: 'Puasa Ayyamul Bidh',
             body:
                 'Puasa pada tanggal 13, 14, dan 15 setiap bulan hijriah, '
@@ -197,7 +202,7 @@ class _FastingPageState extends State<FastingPage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('🤲', style: TextStyle(fontSize: 18)),
+                Icon(Icons.volunteer_activism_rounded, color: AppColors.tealDark),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -216,6 +221,20 @@ class _FastingPageState extends State<FastingPage> {
         ],
       ),
     );
+  }
+}
+
+IconData _fastingIcon(FastingKind kind) {
+  switch (kind) {
+    case FastingKind.ramadan:
+      return Icons.nights_stay_rounded;
+    case FastingKind.ayyamulBidh:
+      return Icons.brightness_6_rounded;
+    case FastingKind.monday:
+    case FastingKind.thursday:
+      return Icons.wb_sunny_outlined;
+    case FastingKind.none:
+      return Icons.eco_outlined;
   }
 }
 
@@ -310,8 +329,11 @@ class _SuggestionRow extends StatelessWidget {
               color: AppColors.mint,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(suggestion.info.emoji,
-                style: const TextStyle(fontSize: 18)),
+            child: Icon(
+              _fastingIcon(suggestion.info.kind),
+              size: 20,
+              color: AppColors.tealDark,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -348,7 +370,7 @@ class _SuggestionRow extends StatelessWidget {
 }
 
 class _InfoCard extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String body;
   final Color color;
@@ -368,7 +390,7 @@ class _InfoCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
+          Icon(icon, size: 22, color: AppColors.tealDark),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -405,10 +427,10 @@ class _FastingHistory extends StatelessWidget {
     }
     final active = days.where((d) => state.isFasting(d)).toList();
     if (active.isEmpty) {
-      return const SoftCard(
+      const SoftCard(
         child: Row(
           children: [
-            Text('🍃', style: TextStyle(fontSize: 22)),
+            Icon(Icons.eco_rounded, color: AppColors.teal, size: 24),
             SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -429,7 +451,8 @@ class _FastingHistory extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
               child: Row(
                 children: [
-                  const Text('✅', style: TextStyle(fontSize: 14)),
+                  const Icon(Icons.check_circle_rounded,
+                      color: AppColors.teal, size: 19),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(

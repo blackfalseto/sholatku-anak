@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_NAME = "Sholatku Anak"
+APP_NAME = "Sholatyuknak"
 
 
 def patch_android():

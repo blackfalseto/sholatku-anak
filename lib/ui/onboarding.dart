@@ -131,10 +131,27 @@ class _WelcomePage extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text('🕌', style: TextStyle(fontSize: 96)),
+        Container(
+          width: 110,
+          height: 110,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.teal.withOpacity(0.18),
+                blurRadius: 26,
+                offset: const Offset(0, 12),
+              ),
+            ],
+          ),
+          child: const Icon(Icons.mosque_rounded,
+              size: 58, color: AppColors.teal),
+        ),
         const SizedBox(height: 18),
         const Text(
-          'Sholatku Anak',
+          'Sholatyuknak',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 30,
@@ -223,7 +240,9 @@ class _ProfilePage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 6),
-          const Center(child: Text('🐱', style: TextStyle(fontSize: 72))),
+          const Center(
+            child: IconBadge(icon: Icons.pets_rounded, color: AppColors.teal, size: 72),
+          ),
           const SizedBox(height: 8),
           const Text(
             'Kenalan dulu, yuk!',
@@ -258,7 +277,8 @@ class _ProfilePage extends StatelessWidget {
             onTap: onPickCity,
             child: Row(
               children: [
-                const Text('📍', style: TextStyle(fontSize: 24)),
+                const Icon(Icons.location_on_rounded,
+                    color: AppColors.teal, size: 26),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

@@ -139,7 +139,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Row(
                       children: [
-                        const Text('📍', style: TextStyle(fontSize: 20)),
+                        const Icon(Icons.location_on_rounded,
+                            color: AppColors.teal, size: 22),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
@@ -259,17 +260,21 @@ class _SettingsPageState extends State<SettingsPage> {
               children: [
                 const Row(
                   children: [
-                    Text('🕌', style: TextStyle(fontSize: 30)),
+                    IconBadge(
+                      icon: Icons.mosque_rounded,
+                      color: AppColors.teal,
+                      size: 48,
+                    ),
                     SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Sholatku Anak',
+                          Text('Sholatyuknak',
                               style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800)),
-                          Text('Versi 1.0.0',
+                          Text('Versi 1.1.0',
                               style: kCaptionStyle),
                         ],
                       ),

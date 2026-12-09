@@ -93,7 +93,7 @@ class ProgressPage extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('💡', style: TextStyle(fontSize: 18)),
+                Icon(Icons.lightbulb_rounded, color: Color(0xFF4A5A6A)),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -328,9 +328,10 @@ class _BadgeTile extends StatelessWidget {
               color: unlocked ? AppColors.amberSoft : AppColors.locked,
               shape: BoxShape.circle,
             ),
-            child: Text(
-              unlocked ? badge.emoji : '🔒',
-              style: const TextStyle(fontSize: 20),
+            child: Icon(
+              unlocked ? badge.icon : Icons.lock_rounded,
+              size: 22,
+              color: unlocked ? const Color(0xFF8A5A00) : AppColors.inkSoft,
             ),
           ),
           const SizedBox(width: 10),

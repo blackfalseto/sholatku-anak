@@ -72,14 +72,14 @@ jobs:
       - name: Buat IPA (Payload/Runner.app)
         run: |
           cd build/ios/iphoneos
-          rm -rf Payload SholatkuAnak-unsigned.ipa
+          rm -rf Payload Sholatyuknak-unsigned.ipa
           mkdir -p Payload
           cp -R Runner.app Payload/
-          zip -qry SholatkuAnak-unsigned.ipa Payload
-          unzip -l SholatkuAnak-unsigned.ipa | head -5
-          ls -lh SholatkuAnak-unsigned.ipa
+          zip -qry Sholatyuknak-unsigned.ipa Payload
+          unzip -l Sholatyuknak-unsigned.ipa | head -5
+          ls -lh Sholatyuknak-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: sholatku-ios-ipa
-          path: build/ios/iphoneos/SholatkuAnak-unsigned.ipa
+          path: build/ios/iphoneos/Sholatyuknak-unsigned.ipa
           if-no-files-found: error

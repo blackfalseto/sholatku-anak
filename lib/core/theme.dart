@@ -17,10 +17,11 @@ class AppColors {
   static const locked = Color(0xFFE3EAEE);
 }
 
-const List<Color> morningGradient = [Color(0xFFFFF4DE), Color(0xFFE7F6EF)];
+// Semua palet terang agar teks gelap selalu kontras, siang maupun malam.
+const List<Color> morningGradient = [Color(0xFFFFF3DE), Color(0xFFE7F6EF)];
 const List<Color> dayGradient = [Color(0xFFE7F6EF), Color(0xFFDCEFFB)];
-const List<Color> eveningGradient = [Color(0xFFFDE9E3), Color(0xFFE9E6FB)];
-const List<Color> nightGradient = [Color(0xFF20364B), Color(0xFF32506B)];
+const List<Color> eveningGradient = [Color(0xFFFFE9E3), Color(0xFFEAE6FB)];
+const List<Color> nightGradient = [Color(0xFFE9EDF8), Color(0xFFE2F0F3)];
 
 List<Color> gradientForHour(int hour) {
   if (hour >= 4 && hour < 11) return morningGradient;

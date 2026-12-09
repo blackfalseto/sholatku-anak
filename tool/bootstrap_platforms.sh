@@ -12,7 +12,7 @@ if [ ! -d android ] || [ ! -d ios ]; then
     --platforms=android,ios \
     --org com.blackfalseto \
     --project-name sholatku \
-    --description "Sholatku Anak - jadwal sholat dan puasa untuk anak" \
+    --description "Sholatyuknak - jadwal sholat dan puasa untuk anak" \
     .
 fi
 

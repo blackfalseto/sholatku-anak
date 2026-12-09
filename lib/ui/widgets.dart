@@ -193,7 +193,73 @@ class Pill extends StatelessWidget {
   }
 }
 
-/// Maskot kucing kecil dengan gelembung ucapan.
+/// Ikon vektor per waktu sholat (pengganti emoji agar tampil konsisten).
+const Map<String, IconData> kPrayerIcons = {
+  'imsak': Icons.dark_mode_outlined,
+  'fajr': Icons.wb_twilight_rounded,
+  'sunrise': Icons.flare_rounded,
+  'dhuhr': Icons.wb_sunny_rounded,
+  'asr': Icons.brightness_6_rounded,
+  'maghrib': Icons.nights_stay_rounded,
+  'isha': Icons.auto_awesome_rounded,
+};
+
+const Map<String, Color> kPrayerColors = {
+  'imsak': Color(0xFF64748B),
+  'fajr': Color(0xFF6366F1),
+  'sunrise': Color(0xFFD97706),
+  'dhuhr': Color(0xFFEA580C),
+  'asr': Color(0xFFC2410C),
+  'maghrib': Color(0xFFDB2777),
+  'isha': Color(0xFF4338CA),
+};
+
+class IconBadge extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final double size;
+  final Color? background;
+
+  const IconBadge({
+    super.key,
+    required this.icon,
+    required this.color,
+    this.size = 40,
+    this.background,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: background ?? color.withOpacity(0.14),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: size * 0.52, color: color),
+    );
+  }
+}
+
+class PrayerIcon extends StatelessWidget {
+  final String prayerKey;
+  final double size;
+
+  const PrayerIcon({super.key, required this.prayerKey, this.size = 40});
+
+  @override
+  Widget build(BuildContext context) {
+    return IconBadge(
+      icon: kPrayerIcons[prayerKey] ?? Icons.mosque_rounded,
+      color: kPrayerColors[prayerKey] ?? AppColors.teal,
+      size: size,
+    );
+  }
+}
+
+/// Maskot kecil dengan gelembung ucapan.
 class MascotBubble extends StatelessWidget {
   final String message;
   final bool compact;
@@ -232,7 +298,11 @@ class MascotBubble extends StatelessWidget {
                 ),
               ],
             ),
-            child: Text('🐱', style: TextStyle(fontSize: compact ? 26 : 32)),
+            child: Icon(
+              Icons.pets_rounded,
+              size: compact ? 24 : 30,
+              color: AppColors.teal,
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -312,7 +382,11 @@ class _StarBurstState extends State<StarBurst>
               scale: scale,
               child: Opacity(
                 opacity: (1 - t).clamp(0.0, 1.0),
-                child: Text(widget.emoji, style: const TextStyle(fontSize: 34)),
+                child: Icon(
+                  Icons.star_rounded,
+                  color: AppColors.amber,
+                  size: 38,
+                ),
               ),
             ),
           );

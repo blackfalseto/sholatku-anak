@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/cities.dart';
@@ -12,14 +12,14 @@ class KidBadge {
   final String id;
   final String title;
   final String description;
-  final String emoji;
+  final IconData icon;
   final bool unlocked;
 
   const KidBadge({
     required this.id,
     required this.title,
     required this.description,
-    required this.emoji,
+    required this.icon,
     required this.unlocked,
   });
 }
@@ -211,42 +211,42 @@ class AppState extends ChangeNotifier {
         id: 'first_star',
         title: 'Bintang Pertama',
         description: 'Kumpulkan 10 bintang',
-        emoji: '⭐',
+        icon: Icons.star_rounded,
         unlocked: totalStars >= 10,
       ),
       KidBadge(
         id: 'subuh_hebat',
         title: 'Sahabat Subuh',
         description: 'Subuh 3 hari berturut',
-        emoji: '🌄',
+        icon: Icons.wb_twilight_rounded,
         unlocked: subuhStreak >= 3,
       ),
       KidBadge(
         id: 'puasa_perdana',
         title: 'Puasa Perdana',
         description: 'Puasa 1 hari penuh',
-        emoji: '🌙',
+        icon: Icons.nights_stay_rounded,
         unlocked: totalFastingDays >= 1,
       ),
       KidBadge(
         id: 'sepekan_hebat',
         title: 'Sepekan Hebat',
         description: '7 hari sholat lengkap',
-        emoji: '🏅',
+        icon: Icons.military_tech_rounded,
         unlocked: completeStreak >= 7,
       ),
       KidBadge(
         id: 'ramadan_10',
         title: 'Ramadan 10 Hari',
         description: 'Puasa 10 hari Ramadan',
-        emoji: '🕌',
+        icon: Icons.mosque_rounded,
         unlocked: ramadanFasts >= 10,
       ),
       KidBadge(
         id: 'bintang_emas',
         title: 'Bintang Emas',
         description: 'Kumpulkan 100 bintang',
-        emoji: '🏆',
+        icon: Icons.emoji_events_rounded,
         unlocked: totalStars >= 100,
       ),
     ];
