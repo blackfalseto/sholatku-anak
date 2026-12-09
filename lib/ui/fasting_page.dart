@@ -34,7 +34,15 @@ class FastingPage extends StatelessWidget {
                   width: 40, height: 40),
               const SizedBox(width: 10),
               const Expanded(child: Text('Puasa', style: kTitleStyle)),
-              Pill(label: hijri.shortLabel, icon: Icons.nights_stay_rounded),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Pill(
+                    label: hijri.shortLabel,
+                    icon: Icons.nights_stay_rounded,
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),
