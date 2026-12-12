@@ -9,8 +9,8 @@ tanpa akun, semua data tersimpan di perangkat.
 ## Unduh
 
 Rilis terkompilasi ada di [halaman Releases](https://github.com/blackfalseto/sholatku-anak/releases)
-dan juga dibangun otomatis di tab **Actions** (artefak `sholatku-apk` dan
-`sholatku-ios-ipa`).
+dan juga dibangun otomatis di tab **Actions** (artefak `sholatyuknak-apk` dan
+`sholatyuknak-ios-ipa`).
 
 - **Android**: pasang APK langsung.
 - **iOS**: IPA tanpa tanda tangan. Untuk iPhone tanpa jailbreak, tandatangani
